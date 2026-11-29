@@ -1,0 +1,4 @@
+- **Licence**: kulupulipu uses the Reticulum License. It is MIT-like, but it forbids use in systems that harm people and use for AI training datasets. That is why it is not in the YunoHost catalogue.
+- **Access**: the web UI controls everything. That includes Python pages that the server runs, the nodes' identities (private keys) and the group members. The app is meant for **admins only**; give access to other groups only if you trust them with the server.
+- **Firewall**: for peers on the local network, the package opens UDP ports **29716, 29717 and 42671** (Reticulum AutoInterface, IPv6 link-local multicast).
+- **Group chats**: fwdsvc (reticulum-group-chat) is installed for your architecture: amd64, arm64 or armhf.

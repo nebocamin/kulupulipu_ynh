@@ -1,0 +1,57 @@
+#!/bin/bash
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+#=================================================
+# CHECK THE INSTALL QUESTIONS
+#=================================================
+
+if [ -n "${tcp_peer:-}" ] && ! [[ "$tcp_peer" =~ ^[A-Za-z0-9.-]+:[0-9]{1,5}$ ]]; then
+    ynh_die "The Reticulum node must be given as host:port (e.g. rns.example.org:4242), not '$tcp_peer'"
+fi
+ynh_app_setting_set --key=tcp_peer --value="${tcp_peer:-}"
+
+#=================================================
+# APP AND FWDSVC
+#=================================================
+ynh_script_progression "Setting up source files..."
+
+ynh_setup_source --dest_dir="$install_dir/src"
+
+ynh_script_progression "Installing kulupulipu and Reticulum in a Python venv..."
+
+_kulupulipu_install_python
+
+ynh_script_progression "Installing fwdsvc (group chats)..."
+
+_kulupulipu_install_fwdsvc
+
+#=================================================
+# CONFIGURATION
+#=================================================
+ynh_script_progression "Adding $app's configuration..."
+
+_kulupulipu_reticulum_config
+_kulupulipu_configure
+_kulupulipu_permissions
+
+#=================================================
+# SYSTEM CONFIGURATION
+#=================================================
+ynh_script_progression "Adding system configurations related to $app..."
+
+ynh_config_add_nginx
+
+ynh_config_add_systemd
+
+yunohost service add "$app" --description="NomadNet nodes and LXMF group chats (Reticulum)" --log="$data_dir/logs/server.log"
+
+#=================================================
+# START
+#=================================================
+ynh_script_progression "Starting $app's systemd service..."
+
+ynh_systemctl --service="$app" --action="start" --log_path="$data_dir/logs/server.log" --wait_until="Web UI on"
+
+ynh_script_progression "Installation of $app completed"

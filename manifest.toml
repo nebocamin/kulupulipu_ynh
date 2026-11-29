@@ -1,0 +1,106 @@
+#:schema https://raw.githubusercontent.com/YunoHost/apps/main/schemas/manifest.v2.schema.json
+
+packaging_format = 2
+
+id = "kulupulipu"
+name = "kulupulipu"
+description.en = "Host NomadNet nodes and LXMF group chats on the Reticulum mesh network"
+description.de = "NomadNet-Nodes und LXMF-Gruppenchats im Reticulum-Mesh-Netz betreiben"
+description.fr = "Héberger des nœuds NomadNet et des discussions de groupe LXMF sur le réseau maillé Reticulum"
+
+version = "0.1.0~ynh1"
+
+maintainers = ["nebocamin"]
+
+[upstream]
+# Reticulum License: MIT-like, with restrictions of use (no systems that harm people,
+# no AI training datasets), so not an OSI/DFSG free licence
+license = "LicenseRef-Reticulum-License"
+license_url = "https://github.com/nebocamin/kulupulipu/blob/main/LICENSE"
+code = "https://github.com/nebocamin/kulupulipu"
+admindoc = "https://github.com/nebocamin/kulupulipu/blob/main/README.md"
+
+[integration]
+yunohost = ">= 12.1.17"
+helpers_version = "2.1"
+architectures = ["amd64", "arm64", "armhf"]
+# one Reticulum AutoInterface per machine (fixed UDP ports)
+multi_instance = false
+ldap = false
+sso = false
+disk = "150M"
+ram.build = "200M"
+ram.runtime = "150M"
+
+[install]
+    [install.domain]
+    type = "domain"
+
+    [install.path]
+    type = "path"
+    default = "/kulupulipu"
+
+    [install.init_main_permission]
+    # The web UI manages everything (pages run as programs, identities, group members):
+    # keep it for admins
+    type = "group"
+    default = "admins"
+
+    [install.tcp_peer]
+    ask.en = "Reticulum node to connect to over the Internet (host:port), optional"
+    ask.de = "Reticulum-Knoten, mit dem über das Internet verbunden wird (host:port), optional"
+    ask.fr = "Nœud Reticulum auquel se connecter via Internet (hôte:port), facultatif"
+    help.en = "A TCPServerInterface of a community node or of your own rnsd. Empty: only peers on the local network (AutoInterface). You can add interfaces later in /home/yunohost.app/kulupulipu/reticulum/config."
+    help.de = "Ein TCPServerInterface eines Community-Knotens oder deines eigenen rnsd. Leer: nur Teilnehmer im lokalen Netz (AutoInterface). Weitere Interfaces später in /home/yunohost.app/kulupulipu/reticulum/config."
+    help.fr = "Une TCPServerInterface d'un nœud communautaire ou de votre propre rnsd. Vide : seulement les pairs du réseau local (AutoInterface). D'autres interfaces peuvent être ajoutées dans /home/yunohost.app/kulupulipu/reticulum/config."
+    type = "string"
+    optional = true
+    example = "rns.example.org:4242"
+
+[resources]
+    [resources.sources]
+
+        [resources.sources.main]
+        url = "https://github.com/nebocamin/kulupulipu/archive/refs/tags/kulupulipu-v0.1.0.tar.gz"
+        sha256 = "e888e50e08443bab1914635057a446eb693dd34010ceef0e8d78859161afcbfc"
+
+        # fwdsvc (reticulum-group-chat by thatSFguy): runs the group chats
+        [resources.sources.fwdsvc]
+        format = "whatever"
+        extract = false
+        rename = "fwdsvc"
+        amd64.url = "https://github.com/thatSFguy/reticulum-group-chat/releases/download/v1.19.1/fwdsvc-linux-amd64"
+        amd64.sha256 = "d322f70d2d5a14224fde63921d9a7959764c0f0240db3f8a140ecee22c2dd715"
+        arm64.url = "https://github.com/thatSFguy/reticulum-group-chat/releases/download/v1.19.1/fwdsvc-linux-arm64"
+        arm64.sha256 = "eeaae0cf8bc1f2ef48101bf851106361969f25d41e59e757c3b145836975ff22"
+        armhf.url = "https://github.com/thatSFguy/reticulum-group-chat/releases/download/v1.19.1/fwdsvc-linux-armv7"
+        armhf.sha256 = "76fcc64a22c0518dd856d78c61a1ad90c1fc5ac5e06ea333f941560177bf5e76"
+
+    [resources.system_user]
+
+    [resources.install_dir]
+
+    [resources.data_dir]
+
+    [resources.permissions]
+    main.url = "/"
+
+    [resources.ports]
+    # web UI, behind nginx
+    main.default = 8485
+    # where the group chats join Reticulum (127.0.0.1 only)
+    bridge.default = 37440
+    # Reticulum AutoInterface: peers on the local network (IPv6 link-local multicast)
+    autodisc.default = 29716
+    autodisc.fixed = true
+    autodisc.exposed = "UDP"
+    autoudisc.default = 29717
+    autoudisc.fixed = true
+    autoudisc.exposed = "UDP"
+    autodata.default = 42671
+    autodata.fixed = true
+    autodata.exposed = "UDP"
+
+    [resources.apt]
+    # Debian's cryptography and pyserial: nothing to compile on a Raspberry Pi
+    packages = ["python3-venv", "python3-cryptography", "python3-serial"]
