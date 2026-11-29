@@ -4,6 +4,8 @@
 
 **Version**: 0.1.0~ynh1. **Architectures**: amd64, arm64 (e.g. Raspberry Pi 4/5 with 64-bit system), armhf.
 
+![Groups](doc/screenshots/groups.png)
+
 ## Install
 
 ```
