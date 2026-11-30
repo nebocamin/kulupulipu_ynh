@@ -4,7 +4,7 @@
 
 [YunoHost](https://yunohost.org) package of [kulupulipu](https://github.com/nebocamin/kulupulipu): NomadNet nodes and LXMF group chats on the Reticulum mesh network, with a web UI.
 
-**Version**: 0.1.0~ynh2. **Architectures**: amd64, arm64 (e.g. Raspberry Pi 4/5 with 64-bit system), armhf.
+**Version**: 0.1.1~ynh1. **Architectures**: amd64, arm64 (e.g. Raspberry Pi 4/5 with 64-bit system), armhf.
 
 ![Groups](doc/screenshots/groups.png)
 
