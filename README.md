@@ -22,14 +22,22 @@ kulupulipu is not in the YunoHost catalogue (its licence restricts some uses), s
 
 ## Moving a group chat run by hand into kulupulipu
 
-A group run with fwdsvc by hand (`fwdsvc -config ~/.fwdsvc/config.toml`) moves in with its identity, so its address, members, bans, history and pins stay:
+A group run with fwdsvc by hand moves into kulupulipu with its identity, so its address, members, bans, history and pins stay:
 
 ```
-sudo bash tools/import-fwdsvc-group.sh --check   # shows what it would do, changes nothing
-sudo bash tools/import-fwdsvc-group.sh
+sudo bash tools/import-fwdsvc-group.sh --config ~/flurpi-group/flurpi/config.toml --check
+sudo bash tools/import-fwdsvc-group.sh --config ~/flurpi-group/flurpi/config.toml
 ```
 
-Settings at the top of the script (or as environment variables): `SRC` (old folder, default `/home/stereo/.fwdsvc`), `OWNER`, `GID` (group id in kulupulipu), `RNS_PEER` (Reticulum to connect to, default `127.0.0.1:4242`). It stops the old fwdsvc, copies the files, restarts kulupulipu and checks that the group comes up with the same address; otherwise it puts everything back. The old folder is renamed `*.moved-to-kulupulipu-<date>` and kept.
+- `--check` shows what would happen and changes nothing.
+- `--id NAME` sets the group's folder name in kulupulipu (default: the config's folder name).
+- `--peer host:port` sets the Reticulum to connect to; `--peer bridge` uses kulupulipu's own Reticulum (default: the `tcp_client` interfaces of the old config).
+
+The script finds the files where the old config says, also outside its folder (`~` is the home of the running fwdsvc). Then it:
+
+1. Stops the old fwdsvc and copies the files.
+2. Restarts kulupulipu and checks that the group comes up with the same address and a Reticulum connection. If not, it puts everything back and starts the old fwdsvc again.
+3. On success, renames the old `config.toml`, so the old command cannot start a second copy. The old files stay as a backup.
 
 ## Documentation
 
