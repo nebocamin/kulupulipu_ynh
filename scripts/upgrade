@@ -48,6 +48,8 @@ ynh_config_add_systemd
 
 yunohost service add "$app" --description="NomadNet nodes and LXMF group chats (Reticulum)" --log="$data_dir/logs/server.log"
 
+_kulupulipu_logo
+
 ynh_script_progression "Starting $app's systemd service..."
 
 ynh_systemctl --service="$app" --action="start" --log_path="$data_dir/logs/server.log" --wait_until="Web UI on"

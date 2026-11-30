@@ -65,3 +65,11 @@ _kulupulipu_permissions() {
     # RNodes and other serial radios: /dev/ttyUSB*, /dev/ttyACM* belong to dialout
     usermod --append --groups dialout "$app"
 }
+
+# Logo of the app in the webadmin and of its tile in the user portal
+# (apps outside the catalogue have none otherwise). Not fatal: an older
+# YunoHost without --logo just shows no logo.
+_kulupulipu_logo() {
+    yunohost user permission update "$app.main" --logo "$YNH_APP_BASEDIR/conf/logo.png" >/dev/null \
+        || ynh_print_warn "Could not set the app logo"
+}

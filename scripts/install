@@ -47,6 +47,8 @@ ynh_config_add_systemd
 
 yunohost service add "$app" --description="NomadNet nodes and LXMF group chats (Reticulum)" --log="$data_dir/logs/server.log"
 
+_kulupulipu_logo
+
 #=================================================
 # START
 #=================================================
