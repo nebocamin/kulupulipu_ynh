@@ -8,7 +8,7 @@ description.en = "Host NomadNet nodes and LXMF group chats on the Reticulum mesh
 description.de = "NomadNet-Nodes und LXMF-Gruppenchats im Reticulum-Mesh-Netz betreiben"
 description.fr = "Héberger des nœuds NomadNet et des discussions de groupe LXMF sur le réseau maillé Reticulum"
 
-version = "0.1.1~ynh1"
+version = "0.1.2~ynh1"
 
 maintainers = ["nebocamin"]
 
@@ -61,20 +61,20 @@ ram.runtime = "150M"
     [resources.sources]
 
         [resources.sources.main]
-        url = "https://github.com/nebocamin/kulupulipu/archive/refs/tags/kulupulipu-v0.1.1.tar.gz"
-        sha256 = "fca1ae169110cd681680c667cd615e0b36cd790a2c058f415a1a0444c2353270"
+        url = "https://github.com/nebocamin/kulupulipu/archive/refs/tags/kulupulipu-v0.1.2.tar.gz"
+        sha256 = "d839b967b9a03c8d553d76a15b29c8e37ab6be93342072f6fa50c9b81d271c3b"
 
         # fwdsvc (reticulum-group-chat by thatSFguy): runs the group chats
         [resources.sources.fwdsvc]
         format = "whatever"
         extract = false
         rename = "fwdsvc"
-        amd64.url = "https://github.com/thatSFguy/reticulum-group-chat/releases/download/v1.19.1/fwdsvc-linux-amd64"
-        amd64.sha256 = "d322f70d2d5a14224fde63921d9a7959764c0f0240db3f8a140ecee22c2dd715"
-        arm64.url = "https://github.com/thatSFguy/reticulum-group-chat/releases/download/v1.19.1/fwdsvc-linux-arm64"
-        arm64.sha256 = "eeaae0cf8bc1f2ef48101bf851106361969f25d41e59e757c3b145836975ff22"
-        armhf.url = "https://github.com/thatSFguy/reticulum-group-chat/releases/download/v1.19.1/fwdsvc-linux-armv7"
-        armhf.sha256 = "76fcc64a22c0518dd856d78c61a1ad90c1fc5ac5e06ea333f941560177bf5e76"
+        amd64.url = "https://github.com/thatSFguy/reticulum-group-chat/releases/download/v1.20.0/fwdsvc-linux-amd64"
+        amd64.sha256 = "5abedde174fdb616a767e29d5d02fe31fcb526376850c97fdab665edcb088a15"
+        arm64.url = "https://github.com/thatSFguy/reticulum-group-chat/releases/download/v1.20.0/fwdsvc-linux-arm64"
+        arm64.sha256 = "5962e05134f5b64342ccffba0d951096e0f4abed8f2ef5f4e67a1e045c0562fd"
+        armhf.url = "https://github.com/thatSFguy/reticulum-group-chat/releases/download/v1.20.0/fwdsvc-linux-armv7"
+        armhf.sha256 = "fc222282b6871e57ce513f6c7f3e1e5e9c4e777167b3decfd91ecec9cfe0c6ca"
 
     [resources.system_user]
 

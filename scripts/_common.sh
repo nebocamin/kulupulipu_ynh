@@ -5,7 +5,7 @@
 #=================================================
 
 # Reticulum version this package is tested with
-rns_version="1.6.1"
+rns_version="1.6.2"
 
 # The app in a venv. Debian's cryptography and pyserial come from the system
 # (--system-site-packages), so nothing is compiled, also on a Raspberry Pi.
